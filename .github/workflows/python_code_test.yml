@@ -2,7 +2,7 @@ name : Build & test python code
 on : push
 env :
     PYTH_VERSION : 3.12
-    PYTHONPATH: ${{ GITHUB_WORKSPACE }}
+    PYTHONPATH: $GITHUB_WORKSPACE
 
 jobs:
     python-job:
