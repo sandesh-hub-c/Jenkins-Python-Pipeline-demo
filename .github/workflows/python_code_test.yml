@@ -1,7 +1,8 @@
-name : Build & Test python code
+name : Build & test python code
 on : push
 env :
     PYTH_VERSION : 3.12
+    PYTHONPATH: ${{ GITHUB_WORKSPACE }}
 
 jobs:
     python-job:
@@ -18,9 +19,7 @@ jobs:
               pip install --upgrade pip
               pip install -r requirements.txt
           - name: Set pythonPath
-            run: |
-              echo "PYTHONPATH" = $GITHUB_WORKSPACE >> $GITHUB_ENV
-              echo " $GITHUB_WORKSPACE "
+            run: echo "PYTHONPATH" = $GITHUB_WORKSPACE >> $GITHUB_ENV
           - name: Review the code 
             run: flake8 app.py tests/
           - name: Code test
