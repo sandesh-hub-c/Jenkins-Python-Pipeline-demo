@@ -24,4 +24,4 @@ jobs:
           - name: Review the code 
             run: flake8 app.py tests/
           - name: Code test
-            run: pytest tests --cov=app --cov-report=xml
+            run: python -m pytest tests --cov=app --cov-report=xml
