@@ -1,0 +1,27 @@
+name : Build & test python code
+on : push
+env :
+    PYTH_VERSION : 3.12
+
+jobs:
+    python-job:
+        runs-on: ubuntu-latest
+        steps:
+          - name: install python version
+            uses: actions/setup-python@v7
+            with:
+              python-version: ${{ env.PYTH_VERSION }}
+          - name: Checkout the code
+            uses: actions/checkout@v7
+          - name: Install dependencies
+            run: |
+              pip install --upgrade pip
+              pip install -r requirements.txt
+          - name: Set pythonPath
+            run: |
+              echo "PYTHONPATH" = $GITHUB_WORKSPACE >> $GITHUB_ENV
+              echo " $GITHUB_WORKSPACE "
+          - name: Review the code 
+            run: flake8 app.py tests/
+          - name: Code test
+            run: pytest tests --cov=app --cov-report=xml
