@@ -21,3 +21,7 @@ jobs:
             run: |
               echo "PYTHONPATH" = $GITHUB_WORKSPACE >> $GITHUB_ENV
               echo " $GITHUB_WORKSPACE "
+          - name: Review the code 
+            run: flake8 app.py tests/
+          - name: Code test
+            run: pytest tests --cov=app --cov-report=xml
